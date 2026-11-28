@@ -89,7 +89,7 @@ class BroadcastQueue:
             item = self._queue[i]
 
             # stop iterating if reached max messages
-            if 0 < max_messages < len(messages):
+            if 0 < max_messages <= len(messages):
                 break
 
             # stop iterating if buffer is exhausted
