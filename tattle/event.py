@@ -4,7 +4,7 @@ import time
 from tattle import logging
 
 __all__ = [
-    'EventManger'
+    'EventManager'
 ]
 
 LOG = logging.get_logger(__name__)
@@ -82,7 +82,7 @@ class EventManager:
             for p in parts:
                 branch = branch.setdefault(p, self.__new_branch())
 
-            self.__add_listener(branch, func, event, ttl)
+            self.__add_listener(branch, f, event, ttl)
 
             return f
 
@@ -173,7 +173,7 @@ class EventListener(object):
 
         # invoke event
         res = self.func(*args, **kwargs)
-        if asyncio.coroutines.iscoroutine(res):
+        if asyncio.iscoroutine(res):
             self._loop.create_task(res)
 
         if self.ttl > 0:
